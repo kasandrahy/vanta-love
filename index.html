@@ -1,0 +1,115 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VANTA LOVE | Under the Same Sky</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Montserrat:wght@300;400&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f7f2f7;
+  color: #493653;
+}
+
+.artwork {
+  width: 100%;
+  max-width: 900px;
+  min-height: 500px;
+  padding: 45px 25px;
+  text-align: center;
+  background: linear-gradient(145deg,#fffdfd,#eee5f2);
+  border: 12px solid #fff;
+  box-shadow: 0 12px 45px #49365322;
+  position: relative;
+  overflow: hidden;
+}
+
+.brand {
+  font-family: Montserrat,sans-serif;
+  letter-spacing: 7px;
+  font-size: 13px;
+  color: #9c80ad;
+}
+
+.subtitle {
+  font-family: Montserrat,sans-serif;
+  font-size: 10px;
+  letter-spacing: 3px;
+  margin-top: 12px;
+}
+
+.sky {
+  margin: 65px auto 35px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 25px;
+  color: #a68abc;
+  font-size: 30px;
+}
+
+.sky span:nth-child(2) {
+  font-size: 23px;
+}
+
+.names {
+  font-family: "Cormorant Garamond",serif;
+  font-size: clamp(30px,6vw,55px);
+  font-weight: 400;
+  color: #594267;
+}
+
+.heart {
+  color: #bd91b6;
+  padding: 0 12px;
+}
+
+.footer {
+  margin-top: 35px;
+  font-family: Montserrat,sans-serif;
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: #9c80ad;
+}
+</style>
+</head>
+<body>
+<main class="artwork">
+  <div class="brand">VANTA LOVE</div>
+  <div class="subtitle">DREAM BEYOND ORDINARY</div>
+  <div class="sky">
+    <span>✧</span>
+    <span>♡</span>
+    <span>✧</span>
+  </div>
+  <div class="names">
+    <span id="name1">SAKU</span>
+    <span class="heart">♡</span>
+    <span id="name2">KASANDRA</span>
+  </div>
+  <div class="footer">UNDER THE SAME SKY</div>
+</main>
+<script>
+const params = new URLSearchParams(window.location.search);
+
+function safeName(value, fallback) {
+  if (!value) return fallback;
+  return value.trim().slice(0, 20) || fallback;
+}
+
+document.getElementById("name1").textContent =
+  safeName(params.get("name1"), "SAKU");
+
+document.getElementById("name2").textContent =
+  safeName(params.get("name2"), "KASANDRA");
+</script>
+</body>
+</html>
