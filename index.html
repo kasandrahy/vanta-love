@@ -4,10 +4,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>VANTA LOVE | Under the Same Sky</title>
+<title>VANTA LOVE | Our Moons</title>
+
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Montserrat:wght@300;400&display=swap" rel="stylesheet">
+
 <style>
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
 
 body {
   margin: 0;
@@ -46,18 +50,42 @@ body {
   margin-top: 12px;
 }
 
-.sky {
-  margin: 65px auto 35px;
+.quote {
+  margin-top: 35px;
+  font-family: "Cormorant Garamond",serif;
+  font-size: clamp(16px,3vw,23px);
+  font-style: italic;
+  color: #ad8950;
+}
+
+.moons {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 25px;
-  color: #a68abc;
-  font-size: 30px;
+  gap: clamp(15px,5vw,55px);
+  margin: 35px auto 20px;
 }
 
-.sky span:nth-child(2) {
-  font-size: 23px;
+.moon-container {
+  width: min(34%,230px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.moon {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: contain;
+  display: block;
+}
+
+.date {
+  margin-top: 8px;
+  font-family: Montserrat,sans-serif;
+  font-size: 10px;
+  letter-spacing: 1px;
+  color: #9c80ad;
 }
 
 .names {
@@ -73,7 +101,7 @@ body {
 }
 
 .footer {
-  margin-top: 35px;
+  margin-top: 25px;
   font-family: Montserrat,sans-serif;
   font-size: 10px;
   letter-spacing: 3px;
@@ -81,35 +109,139 @@ body {
 }
 </style>
 </head>
+
 <body>
+
 <main class="artwork">
+
   <div class="brand">VANTA LOVE</div>
   <div class="subtitle">DREAM BEYOND ORDINARY</div>
-  <div class="sky">
-    <span>✧</span>
-    <span>♡</span>
-    <span>✧</span>
+
+  <div class="quote">
+    Since I was born, the moon knew I'd find you.
   </div>
+
+  <div class="moons">
+
+    <div class="moon-container">
+      <img id="moon1" class="moon" alt="First birth moon">
+      <div id="date1" class="date"></div>
+    </div>
+
+    <div class="moon-container">
+      <img id="moon2" class="moon" alt="Second birth moon">
+      <div id="date2" class="date"></div>
+    </div>
+
+  </div>
+
   <div class="names">
     <span id="name1">NAME 1</span>
     <span class="heart">♡</span>
     <span id="name2">NAME 2</span>
   </div>
+
   <div class="footer">UNDER THE SAME SKY</div>
+
 </main>
+
 <script>
+
 const params = new URLSearchParams(window.location.search);
+
+const MOON_PATH =
+"https://kasandrahy.github.io/vanta-love/moons/";
+
+const SYNODIC_MONTH = 29.530588853;
+
+// Known astronomical new moon reference
+const REFERENCE_NEW_MOON = Date.UTC(2000,0,6,18,14);
+
+const MOON_IMAGES = [
+  "new.png",
+  "waxing-crescent.png",
+  "first-quarter.png",
+  "waxing-gibbous.png",
+  "full.png",
+  "waning-gibbous.png",
+  "third-quarter.png",
+  "waning-crescent.png"
+];
 
 function safeName(value, fallback) {
   if (!value) return fallback;
-  return value.trim().slice(0, 20) || fallback;
+  return value.trim().slice(0,20) || fallback;
 }
 
+function calculateMoon(dateString) {
+
+  if (!dateString) return 4;
+
+  const date = new Date(dateString + "T12:00:00Z");
+
+  if (isNaN(date.getTime())) return 4;
+
+  const elapsed =
+    (date.getTime() - REFERENCE_NEW_MOON) /
+    86400000;
+
+  let age = elapsed % SYNODIC_MONTH;
+
+  if (age < 0) age += SYNODIC_MONTH;
+
+  const phase = Math.floor(
+    (age + SYNODIC_MONTH / 16) /
+    (SYNODIC_MONTH / 8)
+  ) % 8;
+
+  return phase;
+}
+
+function updateMoon(imageId, dateId, dateString) {
+
+  const phase = calculateMoon(dateString);
+
+  const image = document.getElementById(imageId);
+
+  image.src = MOON_PATH + MOON_IMAGES[phase];
+
+  image.onerror = function() {
+    this.alt = "Moon texture could not be loaded";
+  };
+
+  const dateElement = document.getElementById(dateId);
+
+  if (params.get("showDates") === "1" && dateString) {
+
+    const date = new Date(dateString + "T12:00:00Z");
+
+    dateElement.textContent =
+      date.toLocaleDateString("en-GB", {
+        day: "numeric",
+        month: "long",
+        year: "numeric",
+        timeZone: "UTC"
+      });
+
+  } else {
+
+    dateElement.textContent = "";
+
+  }
+}
+
+// Names
 document.getElementById("name1").textContent =
   safeName(params.get("name1"), "NAME 1");
 
 document.getElementById("name2").textContent =
   safeName(params.get("name2"), "NAME 2");
+
+// Birth moons
+updateMoon("moon1", "date1", params.get("date1"));
+updateMoon("moon2", "date2", params.get("date2"));
+
 </script>
+
 </body>
 </html>
