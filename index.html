@@ -91,9 +91,9 @@ body {
     <span>✧</span>
   </div>
   <div class="names">
-    <span id="name1">NOMBRE 1</span>
+    <span id="name1">NAME 1</span>
     <span class="heart">♡</span>
-    <span id="name2">NOMBRE 2</span>
+    <span id="name2">NAME 2</span>
   </div>
   <div class="footer">UNDER THE SAME SKY</div>
 </main>
@@ -106,10 +106,10 @@ function safeName(value, fallback) {
 }
 
 document.getElementById("name1").textContent =
-  safeName(params.get("name1"), "NOMBRE 1");
+  safeName(params.get("name1"), "NAME 1");
 
 document.getElementById("name2").textContent =
-  safeName(params.get("name2"), "NOMBRE 2");
+  safeName(params.get("name2"), "NAME 2");
 </script>
 </body>
 </html>
